@@ -1,0 +1,28 @@
+2026-04-22T14:40:13 [INFO] ============================================================
+2026-04-22T14:40:13 [INFO] MLOps Pipeline — Job Start
+2026-04-22T14:40:13 [INFO]   input   : data.csv
+2026-04-22T14:40:13 [INFO]   config  : config.yaml
+2026-04-22T14:40:13 [INFO]   output  : metrics.json
+2026-04-22T14:40:13 [INFO]   log-file: run.log
+2026-04-22T14:40:13 [INFO] ============================================================
+2026-04-22T14:40:13 [INFO] Loading config from: config.yaml
+2026-04-22T14:40:13 [INFO] Config validated — seed=42, window=5, version=v1
+2026-04-22T14:40:13 [INFO] Random seed set: numpy.random.seed(42)
+2026-04-22T14:40:13 [INFO] Loading dataset from: data.csv
+2026-04-22T14:40:13 [INFO] Dataset loaded: 10000 rows, columns=['timestamp', 'open', 'high', 'low', 'close', 'volume']
+2026-04-22T14:40:13 [INFO] Computing rolling mean with window=5
+2026-04-22T14:40:13 [INFO] Rolling mean computed — 9996 valid rows (4 leading NaN rows excluded from signal)
+2026-04-22T14:40:13 [INFO] Generating binary signal (close > rolling_mean → 1, else 0)
+2026-04-22T14:40:13 [INFO] Signal generated — 1s: 4989, 0s: 5007
+2026-04-22T14:40:13 [INFO] ── Metrics Summary ──────────────────────────────────
+2026-04-22T14:40:13 [INFO]   version: v1
+2026-04-22T14:40:13 [INFO]   rows_processed: 9996
+2026-04-22T14:40:13 [INFO]   metric: signal_rate
+2026-04-22T14:40:13 [INFO]   value: 0.4991
+2026-04-22T14:40:13 [INFO]   latency_ms: 50
+2026-04-22T14:40:13 [INFO]   seed: 42
+2026-04-22T14:40:13 [INFO]   status: success
+2026-04-22T14:40:13 [INFO] ─────────────────────────────────────────────────────
+2026-04-22T14:40:13 [INFO] Metrics written to metrics.json
+2026-04-22T14:40:13 [INFO] Job completed successfully.
+2026-04-22T14:40:13 [INFO] ============================================================
